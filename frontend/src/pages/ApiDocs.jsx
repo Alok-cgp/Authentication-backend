@@ -139,7 +139,7 @@ const ApiDocs = () => {
                   </h4>
                   {group.items.map((item) => (
                     <a
-                      key={item.path}
+                      key={`${item.method}-${item.path}`}
                       href={`#${item.path}`}
                       className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                     >
@@ -167,7 +167,7 @@ const ApiDocs = () => {
               <h2 className="text-2xl font-bold text-gray-900 mb-6 pb-2 border-b">{group.group}</h2>
               <div className="space-y-8">
                 {group.items.map((item) => (
-                  <div key={item.path} id={item.path} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                  <div key={`${item.method}-${item.path}`} id={item.path} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div className="p-6">
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-3">
